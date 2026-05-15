@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Trang chủ</title>
+</head>
+<body>
+
+<h1>Danh sách sản phẩm</h1>
+
+<form method="get" action="/">
+  <input type="text" name="keyword" placeholder="Tên sản phẩm" th:value="${keyword}">
+
+  <input type="number" name="minPrice" placeholder="Giá min" th:value="${minPrice}">
+  <input type="number" name="maxPrice" placeholder="Giá max" th:value="${maxPrice}">
+
+  <select name="categoryId">
+    <option value="">-- Danh mục --</option>
+    <option th:each="c : ${categories}"
+            th:value="${c.id}"
+            th:text="${c.name}"
+            th:selected="${categoryId == c.id}">
+    </option>
+  </select>
+
+  <button type="submit">Tìm kiếm</button>
+</form>
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Tên</th>
+    <th>Giá</th>
+    <th>Tồn kho</th>
+    <th>Danh mục</th>
+    <th>Giỏ hàng</th>
+  </tr>
+
+  <tr th:each="p : ${products.content}">
+    <td th:text="${p.name}"></td>
+    <td th:text="${p.price}"></td>
+    <td th:text="${p.stock}"></td>
+    <td th:text="${p.category.name}"></td>
+    <td>
+      <a th:href="@{/cart/add/{id}(id=${p.id})}">Thêm vào giỏ</a>
+    </td>
+  </tr>
+</table>
+
+<div>
+  <a th:each="i : ${#numbers.sequence(0, products.totalPages - 1)}"
+     th:href="@{/(page=${i}, keyword=${keyword}, minPrice=${minPrice}, maxPrice=${maxPrice}, categoryId=${categoryId})}"
+     th:text="${i + 1}">
+  </a>
+</div>
+
+</body>
+</html>

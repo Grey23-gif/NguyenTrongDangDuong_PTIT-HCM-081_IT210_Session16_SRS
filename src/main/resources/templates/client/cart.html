@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Giỏ hàng</title>
+</head>
+<body>
+
+<h1>Giỏ hàng</h1>
+
+<p style="color:red" th:text="${error}"></p>
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Sản phẩm</th>
+    <th>Giá</th>
+    <th>Số lượng</th>
+    <th>Thành tiền</th>
+  </tr>
+
+  <tr th:each="item : ${cart.values()}">
+    <td th:text="${item.productName}"></td>
+    <td th:text="${item.price}"></td>
+    <td th:text="${item.quantity}"></td>
+    <td th:text="${item.subtotal}"></td>
+  </tr>
+</table>
+
+<a href="/cart/checkout">Thanh toán</a>
+
+</body>
+</html>

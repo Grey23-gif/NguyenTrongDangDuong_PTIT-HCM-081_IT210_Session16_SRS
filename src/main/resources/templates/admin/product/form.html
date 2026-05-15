@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Form sản phẩm</title>
+</head>
+<body>
+
+<h1>Form sản phẩm</h1>
+
+<form method="post" action="/admin/products/save" th:object="${product}">
+  <input type="hidden" th:field="*{id}">
+
+  <input type="text" th:field="*{name}" placeholder="Tên sản phẩm">
+  <br>
+
+  <input type="number" th:field="*{price}" placeholder="Giá">
+  <br>
+
+  <input type="number" th:field="*{stock}" placeholder="Tồn kho">
+  <br>
+
+  <input type="text" th:field="*{imageUrl}" placeholder="Link ảnh">
+  <br>
+
+  <select th:field="*{category.id}">
+    <option th:each="c : ${categories}"
+            th:value="${c.id}"
+            th:text="${c.name}">
+    </option>
+  </select>
+
+  <button type="submit">Lưu</button>
+</form>
+
+</body>
+</html>

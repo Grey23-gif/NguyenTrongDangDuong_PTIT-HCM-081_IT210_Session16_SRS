@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Form danh mục</title>
+</head>
+<body>
+
+<h1>Form danh mục</h1>
+
+<form method="post" action="/admin/categories/save" th:object="${category}">
+  <input type="hidden" th:field="*{id}">
+
+  <input type="text" th:field="*{name}" placeholder="Tên danh mục">
+
+  <button type="submit">Lưu</button>
+</form>
+
+</body>
+</html>

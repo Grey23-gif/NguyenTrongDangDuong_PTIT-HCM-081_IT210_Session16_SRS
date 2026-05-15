@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Sản phẩm</title>
+</head>
+<body>
+
+<h1>Quản lý sản phẩm</h1>
+
+<a href="/admin/products/create">Thêm sản phẩm</a>
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>ID</th>
+    <th>Tên</th>
+    <th>Giá</th>
+    <th>Tồn kho</th>
+    <th>Danh mục</th>
+    <th>Hành động</th>
+  </tr>
+
+  <tr th:each="p : ${products.content}">
+    <td th:text="${p.id}"></td>
+    <td th:text="${p.name}"></td>
+    <td th:text="${p.price}"></td>
+    <td th:text="${p.stock}"></td>
+    <td th:text="${p.category.name}"></td>
+    <td>
+      <a th:href="@{/admin/products/edit/{id}(id=${p.id})}">Sửa</a>
+      <a th:href="@{/admin/products/delete/{id}(id=${p.id})}">Xóa</a>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
